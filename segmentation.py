@@ -11,7 +11,7 @@ kmeans = joblib.load("kmeans_model.pkl")
 scaler = joblib.load("scaler.pkl")
 
 # Load dataset
-df = pd.read_csv(r"C:\Users\robtu\OneDrive\Документы\Customer Segmentation\customer_segmentation_with_pca.csv")
+df = pd.read_csv(r"customer_segmentation_with_pca.csv")
 
 cluster_names = {
     0: "Dormant Low-Value Customers",
@@ -52,7 +52,7 @@ segment_descriptions = {
 }
 
 for name, desc in segment_descriptions.items():
-    with st.sidebar.expander(f"🟦 {name}"):
+    with st.sidebar.expander(f"{name}"):
         st.write(desc)
 
 # User input
@@ -138,12 +138,20 @@ if st.button("Predict Segment"):
 page_bg = """
 <style>
 [data-testid="stAppViewContainer"] {
-    background-color: #B8E0B8;
+    background-color: #f5c396;
 }
 [data-testid="stSidebar"] {
-    background-color: #F5F7B2;
+    background-color: #f5fdc6;
 }
 </style>
 """
 
 st.markdown(page_bg, unsafe_allow_html=True)
+
+st.markdown("""
+<style>
+* {
+    color: #41521f !important;
+}
+</style>
+""", unsafe_allow_html=True)
